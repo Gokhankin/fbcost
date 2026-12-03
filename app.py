@@ -14,6 +14,11 @@ else:
 
 app = Flask(__name__)
 
+import sys as _sys
+if '/home/society' not in _sys.path: _sys.path.insert(0, '/home/society')
+import adakoy_auth_guard as _auth_guard
+_auth_guard.protect_flask_app(app)
+
 MONTHS_DATA_PATH = os.path.join(os.path.dirname(__file__), "fbcost_months_data.json")
 DATA_PATH = os.path.join(os.path.dirname(__file__), "fbcost_data.json")
 
